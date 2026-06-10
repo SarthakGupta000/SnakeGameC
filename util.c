@@ -46,30 +46,30 @@ void printBoard(struct Snake *snake) {
 
 int moveSnake(struct Snake *snake) {
     printBoard(snake);
-    printf("Where do you want to go next? (u / d / l / r) -> ");
+    printf("Where do you want to go next? (w / a / s / d) -> ");
     char dir;
     scanf(" %c", &dir);
     int nextX = snake->snakeBody[0][0];
     int nextY = snake->snakeBody[0][1];
-    if (dir == 'r') {
+    if (dir == 'd') {
         nextX = snake->snakeBody[0][0] + 1;
         if (nextX == side) {
             printf("Oops!\n");
             return 0;
         }
-    } else if (dir == 'l') {
+    } else if (dir == 'a') {
         nextX = snake->snakeBody[0][0] - 1;
         if (nextX == -1) {
             printf("Oops!\n");
             return 0;
         }
-    } else if (dir == 'u') {
+    } else if (dir == 'w') {
         nextY = snake->snakeBody[0][1] - 1;
         if (nextY == -1) {
             printf("Oops!\n");
             return 0;
         }
-    } else if (dir == 'd') {
+    } else if (dir == 's') {
         nextY = snake->snakeBody[0][1] + 1;
         if (nextY == side) {
             printf("Oops!\n");
@@ -80,8 +80,6 @@ int moveSnake(struct Snake *snake) {
         snake->size++;
         snake->snakeBody = (int **) realloc(snake->snakeBody, sizeof(int *) * snake->size);
         snake->snakeBody[(snake->size - 1)] = (int *) malloc(sizeof(int) * 2);
-        snake->snakeBody[(snake->size - 1)][0] = snake->snakeBody[(snake->size - 2)][0] + 1;
-        snake->snakeBody[(snake->size - 1)][1] = snake->snakeBody[(snake->size - 2)][1];
         // srand should be in main function
         snake->apple[0] = ((int) rand()) % side;
         snake->apple[1] = ((int) rand()) % side;
@@ -102,6 +100,14 @@ void run(struct Snake *snake, int iterations) {
         int x = moveSnake(snake);
         if (x == 0) {
             return;
+        }
+        for (int i = 0; i < (snake->size - 1); i++) {
+            for (int j = (i + 1); j < snake->size; j++) {
+                if (snake->snakeBody[i][0] == snake->snakeBody[j][0] && snake->snakeBody[i][1] == snake->snakeBody[j][1]) {
+                    printf("Oops!\n");
+                    return;
+                }
+            }
         }
     }
 }
